@@ -850,3 +850,6 @@ a[class*="OtherEvents_EventCtn"]:hover, a[class*="OtherEvents_EventCtn"]:hover *
 a[class*="OtherEvents_EventCtn"], a[class*="OtherEvents_EventCtn"]:hover { filter: none !important; transition: none !important; }
 a.st11wide[class*="OtherEvents_EventCtn"] > div:first-child { display: block !important; left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important; width: auto !important; height: auto !important; }
 a.st11wide[class*="OtherEvents_EventCtn"] > div:first-child > * { display: none !important; }
+
+/* Pages opened in the in-game overlay browser keep the 2010 web header; Valve's responsive phone menu and mobile header are hidden, as its own stylesheet does on wide windows */
+.responsive_page_frame.with_header .responsive_page_menu_ctn, .responsive_page_frame.with_header #responsive_page_menu, .responsive_page_frame.with_header .responsive_header, .responsive_page_frame.with_header .responsive_local_menu_tab { display: none !important; }

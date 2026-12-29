@@ -5,9 +5,10 @@
 (function () {
   'use strict';
   if (window.__st11ss) return;
-  if (!/Recordings|Screenshot/i.test(document.title || '')) {
+  var isSS = function () { return /Recordings|Screenshot/i.test(document.title || '') || !!document.querySelector('.PopupFullWindow.ScreenshotManager'); };
+  if (!isSS()) {
     // the window title may arrive after the script; check again shortly
-    if (!window.__st11ssWait) { window.__st11ssWait = 1; var tries = 0; var iv = setInterval(function () { if (/Recordings|Screenshot/i.test(document.title || '')) { clearInterval(iv); window.__st11ssWait = 0; boot(); } else if (++tries > 40) clearInterval(iv); }, 250); }
+    if (!window.__st11ssWait) { window.__st11ssWait = 1; var tries = 0; var iv = setInterval(function () { if (isSS()) { clearInterval(iv); window.__st11ssWait = 0; boot(); } else if (++tries > 40) clearInterval(iv); }, 250); }
     return;
   }
   boot();
@@ -49,10 +50,13 @@
         ST.all.forEach(function (s) { if (!seen[s.nAppID]) { seen[s.nAppID] = 1; ST.games.push({ id: s.nAppID, name: gname(s.nAppID) }); } });
         ST.games.sort(function (a, b) { return a.name.localeCompare(b.name); });
         applyReq();
+        if (!ST.ovDone) { ST.ovDone = 1; var oa = overlayApp(); if (oa && !ST.filter) ST.filter = oa; }
         render();
       });
     }
     // pressing View screenshot library on a game page names that game (set by libraryroot.custom.js); it is shown instead of All games, also when the window is already open
+    // opened from the in-game overlay: show that game's screenshots first, as the 2010 overlay did (an overlay popup is named ..._uid<game process id>; the overlay store keeps the running game's app id)
+    function overlayApp() { try { var m = /_uid(\d+)$/.exec(window.name || ''); if (!m || +m[1] <= 0) return 0; var app = 0; op.overlayStore.m_mapBrowserInfo.forEach(function (x) { if (!app) app = +x.m_unAppID || 0; }); return app; } catch (e) { return 0; } }
     var lastT = 0;
     function applyReq() {
       var r; try { r = op.__st11ssReq; } catch (e) { }

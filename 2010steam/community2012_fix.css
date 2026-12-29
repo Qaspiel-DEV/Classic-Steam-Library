@@ -1213,3 +1213,6 @@ a.sectionTab.active, a.sectionTab.active:hover { background: linear-gradient(#57
 .workshopAppsRow { margin-left: -10px; padding-bottom: 16px; box-sizing: border-box; width: 950px !important; }
 .workshop_apps_paging { margin-top: -6px; }
 .workshopAppsRow > :not(.app) { display: none; }
+
+/* Pages opened in the in-game overlay browser (and any ordinary browser) come with a web header: the 2010 web header stays, but Valve's responsive phone menu and mobile header, which its own stylesheet hides on wide windows, must not show */
+.responsive_page_frame.with_header .responsive_page_menu_ctn, .responsive_page_frame.with_header #responsive_page_menu, .responsive_page_frame.with_header .responsive_header, .responsive_page_frame.with_header .responsive_local_menu_tab { display: none !important; }

@@ -4008,7 +4008,17 @@ body.st11sub #st11sub { display: flex; }
 #st11sub a:hover { color: #fff; text-shadow: 0 0 10px #f3f3f3; }
 #st11sub a.on { color: #D1CFCD; text-shadow: 0 0 0px #fff, 0 0 5px #fff, 0 0 10px #fff; }
 body.st11sub ._74kpZ34FrZw- .RcfQhG7l5pc- { visibility: hidden !important; }
-._3wJnTtcTLEp0R7eQj_mK8Y, ._3wJnTtcTLEp0R7eQj_mK8Y ~ *, .kQa4r1iuV-g- { visibility: hidden !important; }
+._3wJnTtcTLEp0R7eQj_mK8Y, ._3wJnTtcTLEp0R7eQj_mK8Y ~ * { visibility: hidden !important; }
+/* 2010 download status (from the 2014 client's uistatuspanel layout): centred in the bottom bar, 14px uppercase LabelFocus text (white on hover) with a 320x2 black bar under it filled Highlight5 blue; clicking it opens Downloads */
+.kQa4r1iuV-g- { visibility: visible !important; display: flex !important; flex-direction: column; align-items: center; justify-content: flex-start; height: 26px; overflow: visible; padding-top: 5px; box-sizing: border-box; cursor: pointer; }
+.kQa4r1iuV-g- .KzxmdBLQwa0-, .kQa4r1iuV-g- .fj8XXJopHfk- { display: flex; flex-direction: column; align-items: center; gap: 0; }
+.kQa4r1iuV-g- .tool-tip-source { display: flex; flex-direction: column; align-items: center; }
+.kQa4r1iuV-g- .pkvzFzigwfA-, .kQa4r1iuV-g- .LuRRUrZ3xM4-, .kQa4r1iuV-g- .FlX-tslhafk-, .kQa4r1iuV-g- > .zxdpjCqJYFQ-, .kQa4r1iuV-g- .tool-tip-source > .zxdpjCqJYFQ- { display: none !important; }
+.kQa4r1iuV-g- .YSD4b7y6ZCc- { display: flex; }
+.kQa4r1iuV-g- .QrVkgXNtTlA-, .kQa4r1iuV-g- .qg0CaUcZgx0- { font: 14px Arial, Helvetica, sans-serif; line-height: 16px; text-transform: uppercase; color: #C7C4C2 !important; width: auto; white-space: nowrap; }
+.kQa4r1iuV-g-:hover .QrVkgXNtTlA-, .kQa4r1iuV-g-:hover .qg0CaUcZgx0- { color: #fff !important; }
+.kQa4r1iuV-g- .HIX9b7ATPfU- { width: 320px; height: 2px; margin-top: 3px; background: linear-gradient(to right, #4D678C calc(var(--percent, 0) * 100%), #000 calc(var(--percent, 0) * 100%)) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+.kQa4r1iuV-g- .HIX9b7ATPfU- * , .kQa4r1iuV-g- .HIX9b7ATPfU-::before, .kQa4r1iuV-g- .HIX9b7ATPfU-::after { display: none !important; }
 /* tile with no art: the 2010 client's plain textured grey tile (measured from the 2010 grid screenshot: warm light-grey top edge fading to near-black, game name at the top left in white) */
 #st11view .st11ph { box-sizing: border-box; width: 100%; height: 100%; padding: 10px 12px; border-radius: 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: #E8E6E3; font: 15px Arial, Helvetica, sans-serif;
   background: repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px), linear-gradient(to bottom, #67615A 0, #403C39 12px, #302B28 45%, #26221F 70%, #1F1D1C 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); }
