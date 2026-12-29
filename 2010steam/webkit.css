@@ -845,3 +845,8 @@ a[class*="OtherEvents_EventCtn"]:hover, a[class*="OtherEvents_EventCtn"]:hover *
 #st11dlcless .pulldown::after { content: ""; position: absolute; right: 5px; top: 3px; width: 9px; height: 5px; background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAFCAYAAACXU8ZrAAAATElEQVR4nGM8evgQAxJgY2BgSGJgYHjOwMCwESbIgqYgnYGBoYqBgeEFVAysEKYIWYEEFDfAFIIUoSuAAQOYQphJvxkYGGYgOw4ZAABu5wxmFrdEVwAAAABJRU5ErkJggg==") no-repeat; }
 #st11dlcless .dlc_footer_element.st11dlcl:hover { background: linear-gradient(135deg, rgb(103,193,245) 0%, rgb(65,122,155) 100%); }
 #st11dlcless .st11dlcl:hover .pulldown { color: #fff; }
+
+/* the wide tile (a single post, picture left and text right) brightened the whole tile on hover instead of blurring; it gets the same hover as the others: the picture darkened with the overlay gradient under the text, the date in light blue and the blue edge. Its text is already visible, so the dark layer carries no text of its own. */
+a[class*="OtherEvents_EventCtn"], a[class*="OtherEvents_EventCtn"]:hover { filter: none !important; transition: none !important; }
+a.st11wide[class*="OtherEvents_EventCtn"] > div:first-child { display: block !important; left: 0 !important; top: 0 !important; right: 0 !important; bottom: 0 !important; width: auto !important; height: auto !important; }
+a.st11wide[class*="OtherEvents_EventCtn"] > div:first-child > * { display: none !important; }

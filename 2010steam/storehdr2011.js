@@ -227,3 +227,33 @@ function S11block(ids) {
     build(); document.addEventListener('DOMContentLoaded', build); setTimeout(build, 1500);
   } catch (e) { }
 })();
+
+// Recent Events tiles come in two shapes: the usual 304px tile and a wide one (picture on the left, text on the right) when a game has a single post to show.
+// The wide one is marked so its hover can be styled the same way as the usual one.
+;(function () {
+  try {
+    if (!/(^|\.)store\.steampowered\.com$/.test(location.hostname) || window.__st11wide) return; window.__st11wide = 1;
+    function mark() {
+      [].forEach.call(document.querySelectorAll('a[class*="OtherEvents_EventCtn"]'), function (a) {
+        var w = a.getBoundingClientRect().width; if (w > 0) a.classList.toggle('st11wide', w > 450);
+      });
+    }
+    mark(); setInterval(mark, 1500);
+    new MutationObserver(function () { clearTimeout(mark.t); mark.t = setTimeout(mark, 200); }).observe(document.documentElement, { childList: true, subtree: true });
+  } catch (e) { }
+})();
+
+// Community hub news and announcement cards open Valve's blurred pop-up viewer; they now open the 2011 news page showing just that post, like the store's own news tiles.
+// Cards that hold other things (screenshots, workshop items, guides) keep the pop-up.
+;(function () {
+  try {
+    if (!/(^|\.)steamcommunity\.com$/.test(location.hostname) || window.__st11cn) return; window.__st11cn = 1;
+    document.addEventListener('click', function (e) {
+      var c = e.target && e.target.closest && e.target.closest('.apphub_Card[data-partner-event-announce-gid]'); if (!c || e.button !== 0 || e.ctrlKey || e.shiftKey || e.metaKey) return;
+      if (e.target.closest('a[href]')) return;   // the card's own links (author, comments) keep working
+      var app = c.getAttribute('data-partner-event-appid'), gid = c.getAttribute('data-partner-event-announce-gid'); if (!app || !gid) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      location.href = 'https://store.steampowered.com/news/app/' + app + '/view/' + gid;
+    }, true);
+  } catch (e) { }
+})();
