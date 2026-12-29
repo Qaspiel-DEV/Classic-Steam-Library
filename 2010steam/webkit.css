@@ -698,7 +698,7 @@ html body .game_area_purchase_platform .platform_img.win { background-image:url(
 html body .game_area_purchase_platform .platform_img.mac { background-image:url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/img2011/platform_mac_22.png) !important; background-size:22px 22px !important; width:22px !important; height:22px !important; }
 /* SteamOS / Linux: a grey penguin silhouette in the same grey, size and tile as the 2010 Windows and Mac icons */
 html body .platform_img.linux { background-image:url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/img2011/platform_linux_16.png) !important; background-size:16px 16px !important; background-repeat:no-repeat !important; background-position:center !important; }
-html body .game_area_purchase_platform .platform_img.linux { background-image:url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/img2011/platform_linux_22.png) !important; background-size:22px 22px !important; width:22px !important; height:22px !important; }
+html body .game_area_purchase_platform .platform_img.linux { background-image:url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/rec2014/img/images/v5/platforms/platform_linux.png) !important; background-size:22px 22px !important; width:22px !important; height:22px !important; }
 /* the modern store dims platform icons to 60% opacity; the 2010 icons were shown at full strength */
 html body .platform_img { opacity:1 !important; }
 /* pane border copied from the 2014 client's own steam.styles ("HTML" panel): bg #171614 (almostBlack), 1px line #4d4b48 (ButtonBorderDisabled) that stops 2px short of each corner,
@@ -783,3 +783,36 @@ html body.v6.app .apphub_HeaderStandardTop.hubtight .apphub_OtherSiteInfo a span
 
 /* the home page background overlay is 100vw wide and centred, which is wider than the page when the vertical scrollbar is showing (horizontal scrollbar for no reason): fit it to the page */
 .page_background_overlay { width: 100% !important; }
+
+/* 2010 had no blurred panels. Any backdrop-filter on a page (Valve's game page panels use blur(7px)) also makes Chrome draw all the text greyscale instead of ClearType, which is what the 2010 client used. */
+*, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+
+
+/* A bundle (Ultimate Edition, Amnesia + Gone Home) also shows "-8%" (its extra bundle discount) on top of the total discount, which overlapped and clipped the real figure. 2010 had one discount figure. */
+.discount_block .bundle_base_discount { display: none !important; }
+
+/* Trailer playing: hardware video overlays can flash squares over the rest of the page when anything repaints. A filter keeps the video out of the overlay path (invisible: 0.1% brightness). */
+video { filter: brightness(0.999); }
+
+/* the review summary column clips at its left edge, which cut the first pixel column off the V of "Very Positive" */
+.user_reviews_summary_row .summary.column { overflow: visible !important; }
+
+/* 2010 "My Activity" panel (L4D2 capture): blue header, grey body, at the top of the right column. The old full-width row (Play Now / hours on record) is hidden: the green bar has the button. */
+.so10_oldrow { display: none !important; }
+.rightcol #my_activity { display: block !important; width: auto !important; margin: 0 0 16px !important; padding: 0 !important; background: #262626 !important; border: 1px solid #333 !important; box-shadow: none !important; }
+.rightcol #my_activity::before { content: "My Activity"; display: block; box-sizing: border-box; height: 26px; padding: 0 16px; font: bold 12px/25px Arial, Helvetica, sans-serif; color: #d6d7d8; background: #292f35 url("img2011/rightcol_bg_blue.png") no-repeat 0 0; }
+.rightcol #my_activity .details_block { display: block !important; margin: 0 !important; padding: 16px 16px 18px !important; background: none !important; border: 0 !important; color: #8f8f8f !important; font: 12px/16px Arial, Helvetica, sans-serif !important; }
+.so10_hide { display: none !important; }
+
+/* the review form's "Formatting help" link was dropped onto its own line below the checkboxes, outside the grey controls bar: put it in the top right of the bar */
+.review_controls { position: relative !important; }
+.review_controls .controlblock.formattinghelp { position: absolute !important; right: 12px !important; top: 4px !important; float: none !important; margin: 0 !important; }
+
+/* review box: a flat panel (the modern page used a diagonal gradient) and no blue line above its heading; the heading's top padding goes with the line so the space above it stays even */
+.game_area_play_stats { background: #353334 !important; background-image: none !important; }
+#review_create > h2 { border-top: 0 !important; padding-top: 0 !important; }
+
+/* focused text boxes: the browser draws a white focus ring that was cut off at the corners (a stray white line); a steel-blue frame with a soft glow instead, like the selection frames elsewhere in the theme */
+textarea:focus, input[type=text]:focus, input[type=search]:focus, input[type=password]:focus, input[type=email]:focus, input[type=number]:focus, input[type=url]:focus, input:not([type]):focus, select:focus { outline: none !important; border-color: #5b8fc7 !important; box-shadow: inset 0 0 7px rgba(0,0,0,.5), 0 0 6px rgba(78,142,214,.6) !important; }
+
+/* My Activity header: the same box as the store home page's right-column boxes (Spotlight, Your store): 1px #333 border, #262626 body, 26px header drawn with the same rightcol_bg_blue.png, bold 12px #d6d7d8 text with 16px side padding */

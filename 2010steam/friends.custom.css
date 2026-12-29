@@ -912,3 +912,10 @@ form.pvP8JT4e7EA-, .CVH0kQ-5qJ4- .kzKCSSWaRZ4-, .VoiceToggle {
 .labelHolder.ingame.bTQkmHfshdg- ._9lhfreYH7b4- {
 	display: none;
 }
+
+/* the 2010 client drew its own windows with the Arial of Windows 7 (see fonts/); system Arial if the file is missing */
+@font-face { font-family: Arial2010; font-weight: 400; font-style: normal; src: url("fonts/arial2010.ttf"), local("Arial"); }
+@font-face { font-family: Arial2010; font-weight: 700; font-style: normal; src: url("fonts/arial2010bd.ttf"), local("Arial Bold"); }
+@font-face { font-family: Arial2010; font-weight: 400; font-style: italic; src: local("Arial Italic"); }
+@font-face { font-family: Arial2010; font-weight: 700; font-style: italic; src: local("Arial Bold Italic"); }
+html, html * { font-family: Arial2010, Arial !important; }

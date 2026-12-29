@@ -12,6 +12,12 @@ It is off by default. Turn it on in Steam Settings > Millennium > Themes > Class
 - With the skin on, the main theme's own files still load first (`libraryroot.custom.*`, `webkit.css`, the colour set). The skin's files replace its rules, but rules of the main theme that the skin does not redefine stay active.
 - Web addresses of the skin's files contain the theme folder name (`Classic-Steam-Library`), which is how Millennium installs this theme.
 
+## Fonts
+
+`fonts/arial2010.ttf` and `fonts/arial2010bd.ttf` are the Arial and Arial Bold that came with Windows 7. The 2010 client drew its own controls (menus, tabs, lists, the bottom bar) with that version, whose hinting differs from today's Arial (the R, V and other letters look different). Only those controls use the files; pages that were HTML in 2010 (game page, store, community, overlay) use your system Arial. If you delete the `fonts` folder, nothing breaks: the controls fall back to your system Arial.
+
+Arial is a Microsoft / Monotype font and is included here only to recreate the old look; it will be removed on request.
+
 ## Credits and notices
 
 - Built on Classic Steam Library by naii_ (eyedine2).

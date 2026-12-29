@@ -77,3 +77,11 @@ body.st11ss-on, body.st11ss-on .PopupFullWindow { background: #383635 !important
 .st11-light { position: absolute; inset: 0; z-index: 90; background: rgba(0,0,0,.94); display: flex; align-items: center; justify-content: center; }
 .st11-light img { max-width: 100%; max-height: 100%; display: block; }
 .st11-lc { position: absolute; bottom: 8px; left: 0; right: 0; text-align: center; color: #A6A4A1; font-size: 12px; }
+
+
+/* the 2010 client drew its own windows with the Arial of Windows 7 (see fonts/); system Arial if the file is missing */
+@font-face { font-family: Arial2010; font-weight: 400; font-style: normal; src: url("fonts/arial2010.ttf"), local("Arial"); }
+@font-face { font-family: Arial2010; font-weight: 700; font-style: normal; src: url("fonts/arial2010bd.ttf"), local("Arial Bold"); }
+@font-face { font-family: Arial2010; font-weight: 400; font-style: italic; src: local("Arial Italic"); }
+@font-face { font-family: Arial2010; font-weight: 700; font-style: italic; src: local("Arial Bold Italic"); }
+.st11ss, .st11ss *, .st11-title, .st11-modal *, .st11-light * { font-family: Arial2010, Arial !important; }

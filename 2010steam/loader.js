@@ -7,7 +7,7 @@ const BASE = new URL('.', import.meta.url).href;
 
 // [match, css, js]   (same meaning as MatchRegexString / TargetCss / TargetJs in a skin.json patch)
 const RULES = [
-	['.*', 'vars-abs.css', ['storesearch2010.js', 'storehdr2011.js', 'storehome2011.js', 'storeagecheck2010.js', 'storewish2014.js', 'storerec2014.js', 'storedlc2010.js', 'storepromo2010.js', 'communityprof2014.js', 'comm2014lib.js', 'communitygames2014.js', 'steamoldplayer.js']],
+	['.*', 'vars-abs.css', ['storesearch2010.js', 'storehdr2011.js', 'storehome2011.js', 'storeagecheck2010.js', 'storewish2014.js', 'storerec2014.js', 'storedlc2010.js', 'storeowned2010.js', 'storepromo2010.js', 'communityprof2014.js', 'comm2014lib.js', 'communitygames2014.js', 'steamoldplayer.js']],
 	['Supernav$', 'supernav2014.css', 'supernav_items.js'],
 	['^SP Overlay', 'overlay2010.css', 'overlay2010.js'],
 	['^Friends List$', 'friends.custom.css', null],
@@ -42,6 +42,8 @@ function hit(pattern, title, cls) {
 	return cls.some((c) => c.includes(pattern));
 }
 function run() {
+	// store and community pages: the skin's web stylesheet (Millennium's own condition rule for it does not always reach these pages)
+	if (/^(store\.steampowered|steamcommunity)\.com$/.test(location.hostname)) add('css', 'webkit.css');
 	// the 2015 colour set is chosen by Classic Steam Library's own option; follow it (see vars-abs.css)
 	document.documentElement.classList.toggle('st11-2015', [...document.querySelectorAll('link')].some((l) => /2015steam\/vars2015\.css/.test(l.href)));
 	const title = document.title || '', cls = classes();

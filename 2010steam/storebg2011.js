@@ -4,7 +4,7 @@
   if (window.__st11pick) return;
   var m = /^\/app\/(\d+)/.exec(location.pathname); if (!m) return; var APP = m[1];
   var T = 'https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/ocr/', MAXTEXT = 0, TRY = 8;
-  function apply(u) { var im = new Image(); im.onload = im.onerror = function () { document.documentElement.style.setProperty('--st11shot', 'url(' + u + ')'); document.documentElement.classList.add('st11fade'); }; im.src = u; }
+  function apply(u) { var im = new Image(); im.onload = im.onerror = function () { document.documentElement.style.setProperty('--st11shot', 'url(' + u + ')'); document.documentElement.classList.add('st11fade'); document.documentElement.classList.add('st11shotbg'); }; im.src = u; }
   function ld(u) { return new Promise(function (res, rej) { var s = document.createElement('script'); s.src = u; s.onload = res; s.onerror = function () { rej(new Error('load ' + u)); }; document.head.appendChild(s); }); }
   function worker() {
     return Promise.all([window.Tesseract ? 0 : ld(T + 'tesseract.min.js?v=1'), window.__ST11_ENG ? 0 : ld(T + 'eng.b64.js?v=1'), fetch(T + 'worker.min.js').then(function (r) { return r.text(); })]).then(function (a) {
@@ -36,7 +36,7 @@
       if (!u) { try { if (cache) localStorage.setItem(key, 'g'); } catch (e) { } show(); return; }
       if (u === 'NONE') { try { if (cache) localStorage.setItem(key, 'n'); } catch (e) { } root.style.setProperty('--st11gen', 'none'); root.style.setProperty('--st11shot', 'none'); show(); return; }
       try { if (cache) localStorage.setItem(key, sh.length + '|' + u); } catch (e) { }
-      var im = new Image(); im.onload = im.onerror = function () { root.style.setProperty('--st11gen', 'none'); root.style.setProperty('--st11shot', 'url(' + u + ')'); show(); }; im.src = u;
+      var im = new Image(); im.onload = im.onerror = function () { root.style.setProperty('--st11gen', 'none'); root.style.setProperty('--st11shot', 'url(' + u + ')'); root.classList.add('st11shotbg'); show(); }; im.src = u;
     }
     setTimeout(function () { fin(genOK ? null : fb, false); }, 14000);
     worker().then(function (wk) {

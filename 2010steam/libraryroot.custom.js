@@ -71,8 +71,11 @@ if (document.title == 'Steam') {
   // each image tries its sources in turn: the local copy named in the app's overview, the store CDN, then the local library_header
   function cdn(a, f) { return 'https://cdn.akamai.steamstatic.com/steam/apps/' + a.appid + '/' + f; }
   function localHeader(a) { return '/assets/' + a.appid + '/' + (a.header_filename || 'library_header.jpg') + (a.rt_store_asset_mtime ? '?c=' + a.rt_store_asset_mtime : ''); }
-  function capsule(a) { return [cdn(a, 'capsule_184x69.jpg'), localHeader(a), cdn(a, 'header.jpg')]; }
-  function header(a) { return a.header_filename ? [localHeader(a), cdn(a, 'header.jpg')] : [cdn(a, 'header.jpg'), localHeader(a)]; }
+  // user-set custom landscape art (bit 3 = jpg, bit 7 = png in custom_images_found), served from /customimages like Steam's own library does; it comes first, for Steam and non-Steam games
+  function customHeader(a) { var f = a.custom_images_found | 0, e = f & 8 ? 'jpg' : f & 128 ? 'png' : ''; return e ? ['/customimages/' + a.appid + '.' + e + '?v=' + (a.rt_custom_image_mtime || 0)] : []; }
+  function capsule(a) { return customHeader(a).concat([cdn(a, 'capsule_184x69.jpg'), localHeader(a), cdn(a, 'header.jpg')]); }
+  function header(a) { return customHeader(a).concat(header0(a)); }
+  function header0(a) { return a.header_filename ? [localHeader(a), cdn(a, 'header.jpg')] : [cdn(a, 'header.jpg'), localHeader(a)]; }
   function img(l, name, a) { return '<img loading="lazy" data-id="' + (a ? a.appid : 0) + '" data-icon="' + (a && a.icon_hash ? a.icon_hash : '') + '" data-name="' + esc(name || '') + '" src="' + l[0] + '" data-fb=\'' + JSON.stringify(l.slice(1)).replace(/'/g, '%27') + '\' onerror="var l=JSON.parse(this.getAttribute(\'data-fb\')||\'[]\'),n=l.shift();if(n){this.setAttribute(\'data-fb\',JSON.stringify(l).replace(/\'/g,\'%27\'));this.src=n}else{window.__st11ph(this)}">'; }
   // tile without art (the 2014 grid's load-failed layout): one of four textured tiles, the name centred, the game's icon in its frame; the list uses the four list placeholders
   window.__st11ph = function (im) {
@@ -293,6 +296,8 @@ if (document.title == 'Steam') {
     return /^\/library/.test(p);
   }
   window.__st11gosub = go;
+  // Steam remembers the app-type filter it was closed on (Media or Tools), but this heading always starts on Games: put the filter back to Games once Steam has loaded, so the list, heading and view agree
+  var startFix = setInterval(function () { if (!op.uiStore || !op.uiStore.SelectCollectionsAppFilterOption) return; clearInterval(startFix); setTimeout(function () { if (active === 'games') { setFilter(1); if (window.__st11render) window.__st11render(); } }, 1500); }, 500);
   bar = document.createElement('div'); bar.id = 'st11sub';
   bar.innerHTML = '<a data-k="games">Games</a><a data-k="media">Media</a><a data-k="tools">Tools</a><a data-k="downloads">Downloads</a>';
   document.body.appendChild(bar);
@@ -978,6 +983,9 @@ document.addEventListener('scroll', function () {
 		if (c) { c.resetCell(0); try { g.recomputeGridSize(); inst.m_listRef.current.forceUpdateGrid(); } catch (e) { } }
 	}
 	function mark() {
+		// searching a list that has no headers (All Games) makes Steam add a "Games (7/57)" header on top, which pushes every row down: 2010 had no such header, so it is hidden and the rows keep their place
+		var ic = document.querySelector('.ReactVirtualized__Grid__innerScrollContainer'), fh = ic && ic.firstElementChild && ic.firstElementChild.querySelector('.MSDmMwRUhl8-');
+		if (ic) ic.classList.toggle('st11srch', !!fh && /\(\d+\/\d+\)/.test(fh.textContent));
 		[].forEach.call(document.querySelectorAll('.ReactVirtualized__Grid__innerScrollContainer > .Panel'), function (p) {
 			var h = p.querySelector('.MSDmMwRUhl8-'); if (!h) return;
 			h.classList.toggle('st11gap', p.getBoundingClientRect().height > 30 / 0.6923 * 0.6923 + 8 && parseFloat(p.style.height) > 30);
@@ -1037,4 +1045,41 @@ document.addEventListener('scroll', function () {
     if (h && window.__st11smw !== sm) { window.__st11smw = sm; try { window.SteamClient.Window.SetMinSize(sm ? 300 : 1010, sm ? 100 : 600); } catch (e) { } }
   }
   setInterval(chk, 400); chk();
+})();
+
+// ClearType for the SHOW dropdown and the VIEW label: Chrome only draws ClearType text over a known opaque background, and the dropdown sits directly on the header's texture. It gets a copy of the header's own background (fixed to the window, so the texture lines up) plus a solid colour underneath, so the picture looks the same and the text is drawn the 2010 way.
+(function () {
+  if (document.title !== 'Steam') return;
+  var last = '';
+  function apply() {
+    var h = document.querySelector('.d6lC1DgobB8-'), st = document.getElementById('st11showbg');
+    if (!h) return;
+    var c = getComputedStyle(h), css = 'html:not(.st11small) #st11show,html:not(.st11small) #st11bar{background-image:' + c.backgroundImage + ' !important;background-size:' + c.backgroundSize + ' !important;background-position:' + c.backgroundPosition + ' !important;background-repeat:' + c.backgroundRepeat + ' !important;background-attachment:fixed !important;background-color:rgb(38,36,34) !important}';
+    if (css === last && st) return; last = css;
+    if (!st) { st = document.createElement('style'); st.id = 'st11showbg'; document.head.appendChild(st); }
+    st.textContent = css;
+  }
+  setInterval(apply, 1500); apply();
+})();
+
+// Store pages cannot see which games are installed, so the 2010 green "You already own ..." bar cannot choose between PLAY NOW and INSTALL on its own.
+// While the Store tab is showing, send it the list of installed app ids (whenever it changes, and every few seconds in case the page was reloaded);
+// Steam lets the Library window run a small script in the page through its address bar.
+(function () {
+  if (document.title !== 'Steam' || !window.opener) return;
+  var op = window.opener, last = '', lastAt = 0;
+  setInterval(function () {
+    try {
+      var m = op.MainWindowBrowserManager, u = (m && (m.m_URL || m.m_URLRequested)) || '';
+      if (!/^https?:\/\/store\.steampowered\.com\/app\//.test(u)) { last = ''; return; }
+      var v = op.collectionStore.allGamesCollection.visibleApps, ids = [];
+      (v.values ? Array.from(v.values()) : Array.from(v)).forEach(function (a) { if (a.installed) ids.push(a.appid); });
+      ids.sort(function (x, y) { return x - y; });
+      var key = u + '|' + ids.join(','), now = Date.now();
+      if (key === last && now - lastAt < 4000) return;
+      last = key; lastAt = now;
+      var js = JSON.stringify(ids);
+      m.m_browser.LoadURL('javascript:(function(){var l=' + js + ';if(window.__st11setinst)window.__st11setinst(l);else window.__st11pend=l;})();void 0');
+    } catch (e) { }
+  }, 1000);
 })();

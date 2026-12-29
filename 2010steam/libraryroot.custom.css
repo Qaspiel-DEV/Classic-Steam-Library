@@ -4499,3 +4499,40 @@ html.st11small #st11show { left: auto !important; right: 11px !important; top: 3
 html.st11small #st11show .sv { text-shadow: 0 0 3px rgba(243,243,243,0.6); }
 html.st11small #st11show { display: flex !important; gap: 4px !important; }
 html.st11small #st11show .sv { color: #D1CFCD; }
+
+/* 2014 steamrootdialog.layout: ADD A GAME and VIEW FRIENDS are LabelFocus (#C7C4C2) at rest and white on hover (AddGameButton:hover, view_friends:Hover); the plus is the collapse icon's lit variant */
+.HlivdmRReCw-:hover .XdrecRFvT7Y-, .h6ztqgqtW-M-:hover .XdrecRFvT7Y-::before { color: #fff !important; -webkit-text-stroke-color: #4a4846; }
+.HlivdmRReCw-:hover .zxdpjCqJYFQ- { background: linear-gradient(#fff,#fff) center / 10px 2px no-repeat, linear-gradient(#fff,#fff) center / 2px 10px no-repeat !important; }
+
+/* search in a header-less list: Steam's "Games (n/m)" header is hidden and the rows move back up by its height (measured: first row lands at the same y as without a search) so they stay where they were */
+.lg6-cwV02aQ- .ReactVirtualized__Grid__innerScrollContainer.st11srch > .Panel:first-child { display: none !important; }
+.lg6-cwV02aQ- .ReactVirtualized__Grid__innerScrollContainer.st11srch > .Panel:not(:first-child) { transform: translateY(-24.6px); }
+
+/* bottom bar text vs List.jpg: the 2010 client drew it with ClearType (coloured edges, 1px stems). Chrome only uses ClearType on text that sits on an opaque background and has no outline, so the bar gets its own solid colour, the old grey outline (which forced greyscale text) goes, and 0.17px of letter spacing matches the 2010 width */
+.HlivdmRReCw-, .h6ztqgqtW-M- { background: #383635 !important; }
+.HlivdmRReCw- .XdrecRFvT7Y-, .h6ztqgqtW-M- .XdrecRFvT7Y-::before { -webkit-text-stroke: 0 !important; letter-spacing: 0.17px; }
+.HlivdmRReCw-:hover .XdrecRFvT7Y-, .h6ztqgqtW-M-:hover .XdrecRFvT7Y-::before { -webkit-text-stroke: 0 !important; }
+/* ClearType text is heavier than the 2010 raster at the same colour; #C0BEBB matches the screenshot's ink (29185 vs 29771), edge-pixel count (271 vs 270) and bright pixels (155 vs 162) */
+.HlivdmRReCw- .XdrecRFvT7Y-, .h6ztqgqtW-M- .XdrecRFvT7Y-::before { color: #C0BEBB !important; }
+.HlivdmRReCw-:hover .XdrecRFvT7Y-, .h6ztqgqtW-M-:hover .XdrecRFvT7Y-::before { color: #fff !important; }
+/* VIEW FRIENDS: Chrome only draws ClearType text on elements that are not positioned, and Steam shifted this label with position:relative left/top, so the greyscale text looked bold. The same shift is now made with margins (net 18px right, 27px up from the static position), the label keeps the same colour as ADD A GAME (#C0BEBB matched the 2010 capture's ink: 35327 vs 34025, bright pixels 198 vs 196) */
+.h6ztqgqtW-M- .XdrecRFvT7Y- { position: static !important; top: auto !important; left: auto !important; margin-top: -27px !important; margin-left: 18px !important; margin-right: -18px !important; }
+.h6ztqgqtW-M- .XdrecRFvT7Y-::before { color: #C0BEBB !important; letter-spacing: 0; }
+.h6ztqgqtW-M-:hover .XdrecRFvT7Y-::before { color: #fff !important; }
+
+/* plus of ADD A GAME, 2010 raster: 8px of full colour with a 30% pixel at each end (9px cross), checked against List.jpg to JPEG noise */
+.HlivdmRReCw- .zxdpjCqJYFQ- { background: linear-gradient(to right,rgba(170,168,165,.3) 0 1px,#AAA8A5 1px 9px,rgba(170,168,165,.3) 9px 10px) center / 10px 2px no-repeat, linear-gradient(to bottom,rgba(170,168,165,.3) 0 1px,#AAA8A5 1px 9px,rgba(170,168,165,.3) 9px 10px) center / 2px 10px no-repeat !important; }
+.HlivdmRReCw-:hover .zxdpjCqJYFQ- { background: linear-gradient(to right,rgba(255,255,255,.3) 0 1px,#fff 1px 9px,rgba(255,255,255,.3) 9px 10px) center / 10px 2px no-repeat, linear-gradient(to bottom,rgba(255,255,255,.3) 0 1px,#fff 1px 9px,rgba(255,255,255,.3) 9px 10px) center / 2px 10px no-repeat !important; }
+/* sub-pixel phase of the text origin matters for ClearType: these offsets minimise the difference against the 2010 capture (Online line 25 -> 14.6, ADD A GAME 24.3 -> 22.9) */
+.h6ztqgqtW-M- .XdrecRFvT7Y-::after { margin-right: -0.6px; }
+.HlivdmRReCw- .XdrecRFvT7Y- { text-indent: -0.25px; }
+/* the VIEW FRIENDS block runs past the window's bottom edge, and its solid background was covering the window's 1px bottom border (a gap under the avatar): stop the fill one pixel short, leaving the border row to the window */
+.h6ztqgqtW-M- { background: linear-gradient(#383635, #383635) 0 0 / 100% 63px no-repeat !important; }
+
+
+/* The 2010 client's own controls (menus, tabs, lists, labels) were drawn by Steam itself with the Arial of Windows 7, whose hinting differs from today's Arial (the R, V and others look different). Pages that were HTML in 2010 (the game page, store, community, overlay) used the regular system Arial, so only the client chrome below uses fonts/arial2010.ttf. Without the file it falls back to the system Arial. */
+@font-face { font-family: Arial2010; font-weight: 400; font-style: normal; src: url("fonts/arial2010.ttf"), local("Arial"); }
+@font-face { font-family: Arial2010; font-weight: 700; font-style: normal; src: url("fonts/arial2010bd.ttf"), local("Arial Bold"); }
+@font-face { font-family: Arial2010; font-weight: 400; font-style: italic; src: local("Arial Italic"); }
+@font-face { font-family: Arial2010; font-weight: 700; font-style: italic; src: local("Arial Bold Italic"); }
+.d6lC1DgobB8-, .d6lC1DgobB8- *, #st11sub, #st11sub *, #st11show, #st11show *, #st11bar, #st11bar *, #st11view, #st11view *, #st11nav, #st11nav *, .ReactVirtualized__Grid, .ReactVirtualized__Grid *, .HlivdmRReCw-, .HlivdmRReCw- *, .h6ztqgqtW-M-, .h6ztqgqtW-M- * { font-family: Arial2010, Arial !important; }
