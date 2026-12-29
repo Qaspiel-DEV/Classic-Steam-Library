@@ -186,3 +186,44 @@ function S11block(ids) {
 ;(function () { try { if (window.top !== window || !/(^|\.)(store\.steampowered|steamcommunity)\.com$/.test(location.hostname) || window.__st11fr) return; window.__st11fr = 1; var d = document.documentElement; d.classList.add('st11fr'); function chk() { d.classList.toggle('st11ns', window.innerWidth <= d.clientWidth); } chk(); window.addEventListener('resize', chk); if (window.ResizeObserver) new ResizeObserver(chk).observe(d); setInterval(chk, 1500); } catch (e) {} })();
 /* Steam & Game Stats page of the 2014 store (opened from the Store menu) */
 ;(function(){ try { if (/(^|\.)store\.steampowered\.com$/.test(location.hostname) && /^\/charts\/?$/.test(location.pathname) && /[?&]st11stats=1/.test(location.search) && !window.__st11stats) { var s = document.createElement('script'); s.src = 'https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/storestats2011.js'; (document.head || document.documentElement).appendChild(s); } } catch (e) {} })();
+
+// News items on game pages ("Recent Events & Announcements"): Valve's page switches to its modern news viewer without reloading, which our 2011 news page never sees.
+// A click on one of those links now loads the 2011 news page for just that post (and the same for "View All").
+;(function () {
+  try {
+    if (!/(^|\.)store\.steampowered\.com$/.test(location.hostname) || window.__st11nl) return; window.__st11nl = 1;
+    var RE = /^https?:\/\/(?:store\.steampowered\.com\/news\/app\/(\d+)(?:\/view\/(\d+))?|steamcommunity\.com\/(?:games|ogg)\/(\d+)\/announcements\/detail\/(\d+))\/?(?:[?#].*)?$/;
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented && !e.st11) { /* still take over: Valve's handler may have prevented it */ }
+      var a = e.target && e.target.closest && e.target.closest('a[href]'); if (!a || e.button !== 0 || e.ctrlKey || e.shiftKey || e.metaKey) return;
+      var m = RE.exec(a.href); if (!m) return;
+      var app = m[1] || m[3], gid = m[2] || m[4];
+      e.preventDefault(); e.stopImmediatePropagation();
+      location.href = 'https://store.steampowered.com/news/app/' + app + '/' + (gid ? 'view/' + gid : '');
+    }, true);
+  } catch (e) { }
+})();
+
+// "Content For This Game": after "See All" the list stays open with no way back. A matching footer ("showing 1 - N of N" and a "See Less" button) closes it again.
+;(function () {
+  try {
+    if (!/(^|\.)store\.steampowered\.com$/.test(location.hostname) || window.__st11less) return; window.__st11less = 1;
+    function build() {
+      var f = document.getElementById('dlc_footer'), ex = document.getElementById('game_area_dlc_expanded');
+      if (!f || !ex || document.getElementById('st11dlcless')) return;
+      var n = document.querySelectorAll('.game_area_dlc_row').length; if (!n) return;
+      var l = document.createElement('div'); l.id = 'st11dlcless'; l.style.display = 'none';
+      l.innerHTML = '<div class="dlc_footer_element">showing 1 - ' + n + ' of ' + n + '</div><div class="dlc_footer_element st11dlcl"><div role="button" class="pulldown">See Less</div></div>';
+      var pa = document.getElementById('dlc_purchase_action');   // on the same row as "Add all DLC to cart", at its right end
+      if (pa && pa.parentNode) pa.parentNode.insertBefore(l, pa); else f.parentNode.insertBefore(l, f.nextSibling);
+      var sb = l.querySelector('.st11dlcl'); sb.setAttribute('role', 'button'); sb.setAttribute('tabindex', '0');   // like See All: reachable and usable from the keyboard
+      sb.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sb.click(); } });
+      l.querySelector('.st11dlcl').addEventListener('click', function () {
+        var J = window.$J; if (J) { J('#game_area_dlc_expanded').slideUp(250); J('#dlc_purchase_action').fadeOut(250); J('#dlc_footer').show(); }
+        l.style.display = 'none';
+      });
+      new MutationObserver(function () { l.style.display = getComputedStyle(f).display === 'none' ? 'flex' : 'none'; }).observe(f, { attributes: true, attributeFilter: ['style'] });
+    }
+    build(); document.addEventListener('DOMContentLoaded', build); setTimeout(build, 1500);
+  } catch (e) { }
+})();

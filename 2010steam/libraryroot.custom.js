@@ -604,7 +604,7 @@ document.addEventListener('scroll', function () {
 		var h = '<h2 class="xtBr-L5Owus- dAbleiHmMlo- OhK0egJc6q0-"><div class="bbjIetXoCMA-"><div class="JGvla4ojsWc-">Recent News</div></div></h2><div class="EbDIB4Z1fD4- UYn9R04LdYY- st11nb">';
 		items.forEach(function (n) {
 			var fl = n.feedlabel || String(n.feedname || '').replace(/_/g, ' '), ann = n.feedname === 'steam_community_announcements';
-			var go = ann ? 'https://store.steampowered.com/news/app/' + app + '/' : n.url;
+			var go = (ann || n.gid) ? 'https://store.steampowered.com/news/app/' + app + '/' + (n.gid ? 'view/' + n.gid : '') : n.url;
 			h += '<div class="st11ni"><div class="st11nt" data-u="' + esc(go) + '">' + esc(n.title) + '</div><div class="st11nd">' + esc(when(n.date) + ' - ' + fl) + '</div><div class="st11nx">' + plain(n.contents) + '</div><div class="st11nm" data-u="' + esc(go) + '">Read More</div></div>';
 		});
 		return h + '<button type="button" class="' + BTNCLS + ' st11nall" data-u="https://store.steampowered.com/news/app/' + app + '/" data-st11t="View All News">View All News</button></div>';

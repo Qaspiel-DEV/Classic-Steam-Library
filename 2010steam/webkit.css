@@ -812,7 +812,36 @@ video { filter: brightness(0.999); }
 .game_area_play_stats { background: #353334 !important; background-image: none !important; }
 #review_create > h2 { border-top: 0 !important; padding-top: 0 !important; }
 
-/* focused text boxes: the browser draws a white focus ring that was cut off at the corners (a stray white line); a steel-blue frame with a soft glow instead, like the selection frames elsewhere in the theme */
-textarea:focus, input[type=text]:focus, input[type=search]:focus, input[type=password]:focus, input[type=email]:focus, input[type=number]:focus, input[type=url]:focus, input:not([type]):focus, select:focus { outline: none !important; border-color: #5b8fc7 !important; box-shadow: inset 0 0 7px rgba(0,0,0,.5), 0 0 6px rgba(78,142,214,.6) !important; }
+/* focused text boxes: the browser draws a white focus ring that was cut off at the corners (a stray white line). Every box loses that ring; multi-line text areas (review, comments, forum posts) get a steel-blue frame with a soft glow instead, like the selection frames elsewhere in the theme. Single-line inputs keep the page's own focus look: the glow looked wrong inside the store search bar and other styled fields. */
+textarea:focus, input:focus, select:focus { outline: none !important; }
+textarea:focus { border-color: #5b8fc7 !important; box-shadow: inset 0 0 7px rgba(0,0,0,.5), 0 0 6px rgba(78,142,214,.6) !important; }
 
 /* My Activity header: the same box as the store home page's right-column boxes (Spotlight, Your store): 1px #333 border, #262626 body, 26px header drawn with the same rightcol_bg_blue.png, bold 12px #d6d7d8 text with 16px side padding */
+
+/* "Add to Library" (a grey button inside the blue package-info wrapper): the wrapper's blue corner pieces showed as blue side edges on it; they are hidden and the grey button gets its own rounded corners */
+body.v6 .btn_addtocart.btn_packageinfo:has(> span.btn_blue_steamui)::before, body.v6 .btn_addtocart.btn_packageinfo:has(> span.btn_blue_steamui)::after { display: none !important; }
+body.v6 .btn_addtocart.btn_packageinfo > span.btn_blue_steamui { border-radius: 3px !important; }
+
+/* Recent Events tiles, 2010-2014 style. Valve's own archived store CSS (styles_storev5 / gamev5 / recommended, 2011-2014): panels are flat greys (#262626 block, #303030 header, #1f1f1f/#1a1a1a rows) and a hover is instant, with no blur or zoom. So: a flat #262626 tile at rest (no blurred picture behind the title and date). On hover the whole tile is darkened behind the text (Valve's own dark layer, kept, but as the in-game overlay's panel gradient, Valve's detailsbox: the same black to rgb(32,32,32) fade, but steeper and more see-through lower down: 92% at the top to 66% at the bottom), the title and date stay bright above it, the date turns light blue, and the tile gets a bright #8bb9e0 edge (sides and bottom) that sits above the dark layer and fades out about 60% of the way up; nothing is underlined, blurred or shrunk. */
+a[class*="OtherEvents_EventCtn"] { background: #262626 !important; }
+a[class*="OtherEvents_EventCtn"] { position: relative; }
+a[class*="OtherEvents_EventCtn"]::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; box-sizing: border-box; border: 1px solid #8bb9e0; border-top: 0; pointer-events: none; z-index: 3; opacity: 0; transition: opacity 0.24s ease-in-out; -webkit-mask-image: linear-gradient(to top, #000 0, transparent 60%); }
+a[class*="OtherEvents_EventCtn"]:hover::after { opacity: 1; }
+a[class*="OtherEvents_EventCtn"] > div:nth-child(2) { display: none !important; }
+a[class*="OtherEvents_EventCtn"] img { transform: none !important; filter: none !important; transition: none !important; }
+a[class*="OtherEvents_EventCtn"] > div:first-child * { filter: none !important; transform: none !important; transition: color 0.24s ease-in-out !important; }
+a[class*="OtherEvents_EventCtn"] > div:first-child { background: linear-gradient(to bottom, rgba(0,0,0,0.92), rgba(32,32,32,0.66)) !important; opacity: 0; transition: opacity 0.24s ease-in-out !important; }
+a[class*="OtherEvents_EventCtn"]:hover > div:first-child { opacity: 1; }
+a[class*="OtherEvents_EventCtn"] > div:nth-child(3) > div:nth-child(2) { position: relative !important; z-index: 2 !important; }
+a[class*="OtherEvents_EventCtn"] div[class*="Bj8vGJI7AGo"], a[class*="OtherEvents_EventCtn"] span[class*="FyNXXMXFmw0"] { transition: color 0.24s ease-in-out !important; }
+a[class*="OtherEvents_EventCtn"]:hover div[class*="Bj8vGJI7AGo"], a[class*="OtherEvents_EventCtn"]:hover span[class*="FyNXXMXFmw0"] { color: #8bb9e0 !important; }
+a[class*="OtherEvents_EventCtn"]:hover, a[class*="OtherEvents_EventCtn"]:hover * { text-decoration: none !important; }
+
+/* "See Less" for the opened DLC list: the "showing 1 - N of N" text and a grey button like "See All", with an up arrow, at the right end of the "Add all DLC to cart" row */
+#st11dlcless { float: right; align-items: center; margin-top: 9px; }
+#st11dlcless .dlc_footer_element { float: none; padding: 5px 8px; font-size: 10px; line-height: 11px; text-transform: uppercase; color: #3c6180; }
+#st11dlcless .dlc_footer_element.st11dlcl { margin-left: 1px; background: rgba(103,193,245,0.1); color: #c5c3c2; cursor: pointer; }
+#st11dlcless .pulldown { position: relative; height: 11px; padding: 0 18px 0 5px; color: #c5c3c2; background-image: none !important; }
+#st11dlcless .pulldown::after { content: ""; position: absolute; right: 5px; top: 3px; width: 9px; height: 5px; background: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAFCAYAAACXU8ZrAAAATElEQVR4nGM8evgQAxJgY2BgSGJgYHjOwMCwESbIgqYgnYGBoYqBgeEFVAysEKYIWYEEFDfAFIIUoSuAAQOYQphJvxkYGGYgOw4ZAABu5wxmFrdEVwAAAABJRU5ErkJggg==") no-repeat; }
+#st11dlcless .dlc_footer_element.st11dlcl:hover { background: linear-gradient(135deg, rgb(103,193,245) 0%, rgb(65,122,155) 100%); }
+#st11dlcless .st11dlcl:hover .pulldown { color: #fff; }
