@@ -379,6 +379,15 @@ if (document.title == 'Steam') {
   if (document.title !== 'Steam' || !window.opener) return;
   var op = window.opener, S = 'https://store.steampowered.com/', C = 'https://steamcommunity.com/', M = C + 'my/';
   // entries and addresses are those of Steam's own hover menus (read from them and each item's address checked by clicking it); Library has the 2010 headings instead of Home / Collections / Downloads
+  // Steam files a page under the top tab its address belongs to. steamcommunity.com/my/... (the Library's achievement pages, the profile menu) counts as COMMUNITY until the page redirects to the profile address, so the COMMUNITY tab remembered that page and kept reloading it. These addresses belong to the profile tab.
+  try {
+    var MB = op.MainWindowBrowserManager;
+    if (MB && !MB.__st11tab) {
+      MB.__st11tab = 1; var gt = MB.GetTabForURL;
+      MB.GetTabForURL = function (u) { return typeof u === 'string' && u.indexOf(C + 'my/') === 0 ? 'me' : gt.apply(this, arguments); };
+    }
+    if (MB && MB.m_lastActiveTabURLs && /steamcommunity\.com\/my\//.test(MB.m_lastActiveTabURLs.community || '')) MB.m_lastActiveTabURLs.community = '';
+  } catch (e) { }
   var ME = C + 'my/', SID = ''; try { SID = op.App.m_CMInterface.steamid.ConvertTo64BitString(); } catch (e) { }
   var menus = {
     store: [['Featured', S], ['Discovery Queue', S + 'explore/'], ['Wishlist', S + 'wishlist/'], ['Personal Calendar', S + 'personalcalendar/'], ['Points Shop', S + 'points/shop/'], ['News', S + 'news/'], ['Charts', S + 'charts/']],
