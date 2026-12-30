@@ -181,7 +181,7 @@ function S11block(ids) {
 
 
 
-;(function(){ try { if (/(^|\.)store\.steampowered\.com$/.test(location.hostname) && /^\/(news|oldnews|newshub)\/?$|^\/news\/app\/\d+(\/view\/\d+)?\/?$/.test(location.pathname) && !window.__st11n) { var s = document.createElement('script'); s.src = 'https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/storenews2011.js'; (document.head || document.documentElement).appendChild(s); } } catch (e) {} })();
+;(function(){ try { if (/(^|\.)store\.steampowered\.com$/.test(location.hostname) && /^\/(news|oldnews|newshub)\/?$|^\/news\/app\/\d+(\/view\/\d+)?\/?$|^\/news\/group\/\d+\/(view|from)\/\d+\/?$/.test(location.pathname) && !window.__st11n) { var s = document.createElement('script'); s.src = 'https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/storenews2011.js'; (document.head || document.documentElement).appendChild(s); } } catch (e) {} })();
 // library-style pane border: top-level store/community pages only; st11ns marks a page with no vertical scrollbar
 ;(function () { try { if (window.top !== window || !/(^|\.)(store\.steampowered|steamcommunity)\.com$/.test(location.hostname) || window.__st11fr) return; window.__st11fr = 1; var d = document.documentElement; d.classList.add('st11fr'); function chk() { d.classList.toggle('st11ns', window.innerWidth <= d.clientWidth); } chk(); window.addEventListener('resize', chk); if (window.ResizeObserver) new ResizeObserver(chk).observe(d); setInterval(chk, 1500); } catch (e) {} })();
 /* Steam & Game Stats page of the 2014 store (opened from the Store menu) */
@@ -254,6 +254,37 @@ function S11block(ids) {
       var app = c.getAttribute('data-partner-event-appid'), gid = c.getAttribute('data-partner-event-announce-gid'); if (!app || !gid) return;
       e.preventDefault(); e.stopImmediatePropagation();
       location.href = 'https://store.steampowered.com/news/app/' + app + '/view/' + gid;
+    }, true);
+  } catch (e) { }
+})();
+
+// Steam group announcements (steamcommunity.com/groups/NAME/announcements): the list items and "detail" pages open the 2011 news page showing just that post, as hub cards and store tiles do.
+;(function () {
+  try {
+    if (!/(^|\.)steamcommunity\.com$/.test(location.hostname) || window.__st11ga) return; window.__st11ga = 1;
+    var RX = /^(\/(?:groups|gid)\/[^\/]+)\/announcements\/detail\/(\d+)/;
+    function go(prefix, gid) {
+      fetch(prefix + '/memberslistxml/?xml=1', { credentials: 'include' }).then(function (r) { return r.text(); }).then(function (t) {
+        var m = /<groupID64>(\d+)<\/groupID64>/.exec(t); if (!m) throw 0;
+        var acct = (BigInt(m[1]) - 103582791429521408n).toString();
+        location.href = 'https://store.steampowered.com/news/group/' + acct + '/view/' + gid;
+      }).catch(function () { location.href = prefix + '/announcements/detail/' + gid + '?st11=0'; });
+    }
+    var LIST = /^(\/(?:groups|gid)\/[^\/]+)\/announcements\/?$/;
+    function goList(prefix) {
+      Promise.all([fetch(prefix + '/memberslistxml/?xml=1', { credentials: 'include' }).then(function (r) { return r.text(); }), fetch(prefix + '/rss/', { credentials: 'include' }).then(function (r) { return r.text(); })]).then(function (a) {
+        var m = /<groupID64>(\d+)<\/groupID64>/.exec(a[0]), g = /announcements\/detail\/(\d+)/.exec(a[1]); if (!m || !g) throw 0;
+        location.href = 'https://store.steampowered.com/news/group/' + (BigInt(m[1]) - 103582791429521408n).toString() + '/from/' + g[1];
+      }).catch(function () { location.href = prefix + '/announcements?st11=0'; });
+    }
+    var hl = LIST.exec(location.pathname); if (hl && !/[?&]st11=0/.test(location.search)) { goList(hl[1]); return; }
+    var here = RX.exec(location.pathname); if (here && !/[?&]st11=0/.test(location.search)) { go(here[1], here[2]); return; }
+    document.addEventListener('click', function (e) {
+      var tl = e.target && e.target.closest && e.target.closest('a[href*="/announcements"]'); if (tl && e.button === 0 && !e.ctrlKey && !e.shiftKey && !e.metaKey) { try { var lu = new URL(tl.href, location.href), lm = LIST.exec(lu.pathname); if (lm && /(^|\.)steamcommunity\.com$/.test(lu.hostname) && !/[?&]st11=0/.test(lu.search)) { e.preventDefault(); e.stopImmediatePropagation(); goList(lm[1]); return; } } catch (x) { } }
+      var a = e.target && e.target.closest && e.target.closest('a[href*="/announcements/detail/"]'); if (!a || e.button !== 0 || e.ctrlKey || e.shiftKey || e.metaKey) return;
+      var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+      var m = RX.exec(u.pathname); if (!m || !/(^|\.)steamcommunity\.com$/.test(u.hostname)) return;
+      e.preventDefault(); e.stopImmediatePropagation(); go(m[1], m[2]);
     }, true);
   } catch (e) { }
 })();

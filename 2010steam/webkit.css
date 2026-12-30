@@ -853,3 +853,16 @@ a.st11wide[class*="OtherEvents_EventCtn"] > div:first-child > * { display: none 
 
 /* Pages opened in the in-game overlay browser keep the 2010 web header; Valve's responsive phone menu and mobile header are hidden, as its own stylesheet does on wide windows */
 .responsive_page_frame.with_header .responsive_page_menu_ctn, .responsive_page_frame.with_header #responsive_page_menu, .responsive_page_frame.with_header .responsive_header, .responsive_page_frame.with_header .responsive_local_menu_tab { display: none !important; }
+
+
+/* Steam group pages (steamcommunity.com/groups/...): the tab underline and the discussion search box use the same steel blue as the hub pages (the 2010-2012 group pages had no teal), and the search box uses the theme's own local image, cropped to the narrower group column */
+.group_tabs, .group_tabs > .responsive_hidden { border-bottom-color: #364963 !important; }
+.grouppage_header .group_tabs { border-bottom-color: #364963 !important; }
+.pagecontent .discussionSearchTextContainer { position: relative; width: 296px; height: 46px; padding: 0; margin: 0; background: url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/img2011/hub12/sharedfiles/ig/searchbox_workshop_bg_wide_blue.png?v=1) no-repeat 0 0 !important; }
+.pagecontent input.discussionSearchText { position: absolute; top: 13px; left: 12px; width: 244px; height: 20px; padding: 0; margin: 0; border: none; outline: none; box-shadow: none; background: transparent !important; color: #D1CFCD; }
+.pagecontent input.discussionSearchText::placeholder { color: #555555; font-style: italic; }
+.pagecontent .discussionSearchTextSubmitImg { position: absolute; top: 14px; left: 260px; width: 23px; height: 18px; padding: 0; margin: 0; border: none; cursor: pointer; }
+.pagecontent .discussionSearchTextContainer::before, .pagecontent .discussionSearchTextContainer::after { display: none !important; background: none !important; }
+
+/* Community home (Community Activity): flat page colour like the other community pages, not the group-page gradient image */
+body:has(.community_home_tabs) .apphub_background { background-image: none !important; background-color: #262627 !important; }
