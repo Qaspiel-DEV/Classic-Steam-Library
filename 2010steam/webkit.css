@@ -866,3 +866,68 @@ a.st11wide[class*="OtherEvents_EventCtn"] > div:first-child > * { display: none 
 
 /* Community home (Community Activity): flat page colour like the other community pages, not the group-page gradient image */
 body:has(.community_home_tabs) .apphub_background { background-image: none !important; background-color: #262627 !important; }
+
+/* community popup viewer: scrolling inside the page in the popup must not pass on to the page behind it */
+html.in_modal, html.in_modal body { overscroll-behavior: contain; }
+
+/* community popup viewer: Valve's perfect-scrollbar rails have no stylesheet here, so they sat in the page as a 1000px empty block above the footer; hide them, and hide the empty stand-in scrollbar (the page's own scrollbar stays) */
+html.in_modal .ps-scrollbar-x-rail, html.in_modal .ps-scrollbar-y-rail { display: none !important; }
+#modalContentScrollbarHack { display: none !important; }
+#ModalContentContainer.modalBody { overflow-y: hidden !important; }
+/* the popup page's scroll thumb painted its colour under the 2px transparent side borders, so it was 17px wide against the 12px of the other scrollbars */
+html.in_modal::-webkit-scrollbar-thumb, html.in_modal body::-webkit-scrollbar-thumb { background-clip: padding-box !important; }
+html.in_modal::-webkit-scrollbar, html.in_modal::-webkit-scrollbar-track, html.in_modal body::-webkit-scrollbar, html.in_modal body::-webkit-scrollbar-track { background-color: #262627 !important; }
+
+/* community popup viewer: the page's own scrollbar sits outside the 70% black dimming layer, so the part of its track that shows the page colour through (the faded end of the gradient) stayed bright; give the track the dimmed page colour while the popup is open. Only the background colour changes: the gradient, thumb, buttons and the window-edge lines are untouched */
+html:has(#modalContent:not([style*="display: none"]))::-webkit-scrollbar, html:has(#modalContent:not([style*="display: none"])) body::-webkit-scrollbar, html:has(#modalContent:not([style*="display: none"]))::-webkit-scrollbar-track { background-color: rgb(11,11,12) !important; }
+
+/* Profile media pages (Screenshots, Artwork, Videos, Workshop Items, Collections, Guides): the December 2013 look (Wayback Machine capture of steamcommunity.com/id/robinwalker/screenshots/) on today's markup: no header panel, 48px avatar holder, grey tabs with a blue active tab, the 5px blue base line, a dark grey content panel, the old filter menus and a light-blue frame on hover */
+#mainContents_sharedfiles .sharedfiles_header_ctn { width: 958px !important; margin: 0 auto !important; }
+#mainContents_sharedfiles #BG_top_sharedfiles { width: 958px !important; height: 70px !important; background: none !important; padding: 0 !important; margin: 10px 0 0 !important; position: relative; }
+#mainContents_sharedfiles #HeaderUserAvatar { float: left; width: 56px; height: 56px; margin: 0 !important; }
+#mainContents_sharedfiles #HeaderUserAvatar .playerAvatar { width: 48px !important; height: 48px !important; padding: 4px !important; border-radius: 0 !important; background: url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/comm2014/img/images/skin_1/iconholder_48_offline.png) no-repeat !important; box-sizing: content-box; }
+#mainContents_sharedfiles #HeaderUserAvatar .playerAvatar.online { background-image: url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/comm2014/img/images/skin_1/iconholder_48_online.png) !important; }
+#mainContents_sharedfiles #HeaderUserAvatar .playerAvatar.in-game { background-image: url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/comm2014/img/images/skin_1/iconholder_48_ingame.png) !important; }
+#mainContents_sharedfiles #HeaderUserAvatar .playerAvatar .profile_avatar_frame { display: none !important; }
+#mainContents_sharedfiles #HeaderUserAvatar .playerAvatar img { width: 48px !important; height: 48px !important; border-radius: 0 !important; }
+#mainContents_sharedfiles #HeaderUserInfo { float: left; width: 898px; margin-left: 4px; }
+#mainContents_sharedfiles #HeaderUserBreadcrumbs { padding: 0 0 2px 15px; border-bottom: 1px solid #4c4c4c; font-size: 26px; }
+#mainContents_sharedfiles #HeaderUserBreadcrumbs .HeaderUserInfoSection { font-size: 18px; }
+#mainContents_sharedfiles #FilterContainer { color: #58759f; padding: 4px 0 0 15px; height: 31px; }
+#mainContents_sharedfiles .sharedfiles_usercontrols_label { color: #939393; line-height: 28px; height: 28px; margin: 0; }
+#mainContents_sharedfiles .sharedfiles_usercontrol_ctn { line-height: 28px; }
+#mainContents_sharedfiles .favoritesRadioText { color: #e1e1e1; }
+#mainContents_sharedfiles .sharedfiles_tabs_ctn { width: 958px; margin: 0 auto; }
+#mainContents_sharedfiles .sharedfiles_tabs_ctn .sectionTabs { height: 36px; padding: 0; margin: 0 0 0 -5px; border: 0; position: relative; }
+#mainContents_sharedfiles .sharedfiles_tabs_ctn a.sectionTab { display: block; float: left; margin: 7px 0 0 5px; height: 29px; line-height: 29px; padding: 0 12px; background: #3A3A3A; color: #dadada; border: 0; border-radius: 2px 2px 0 0; text-decoration: none; font-size: 14px; }
+#mainContents_sharedfiles .sharedfiles_tabs_ctn a.sectionTab > span { display: inline; height: auto; line-height: inherit; padding: 0; margin: 0; border: 0; background: none; color: inherit; }
+#mainContents_sharedfiles .sharedfiles_tabs_ctn a.sectionTab:hover { background: #454545; }
+#mainContents_sharedfiles .sharedfiles_tabs_ctn a.sectionTab.active, #mainContents_sharedfiles .sharedfiles_tabs_ctn a.sectionTab.active:hover { margin-top: 0; height: 36px; line-height: 36px; padding: 0 12px; background: linear-gradient(#57749E 5%, #364963 95%); color: #fff; }
+#mainContents_sharedfiles .sharedfiles_tabs_ctn::after { content: ""; display: block; clear: both; width: 958px; height: 5px; background: url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/comm2014/img/images/skin_1/tab_baseline_blue.png) no-repeat; }
+#mainContents_sharedfiles #tabs_basebg { width: 958px; min-height: 441px; padding: 0; margin: 0 auto; background: #262627 url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/comm2014/img/images/skin_1/profile_shared_general_background.jpg) no-repeat center top; }
+#mainContents_sharedfiles #ScreenshotManagementControlsTop { background: none; padding: 5px 0 5px 8px; height: auto; }
+#mainContents_sharedfiles .ScreenshotManagementLabel { color: #939393; text-transform: uppercase; font-size: 12px; margin-top: 4px; }
+#mainContents_sharedfiles div.sharedfiles_filterselect { height: 26px; line-height: 26px; color: #fff; font-size: 12px; margin: 0 8px 0 1px; border: 1px solid transparent; position: relative; top: 3px; }
+#mainContents_sharedfiles div.sharedfiles_filterselect:hover { border: 1px solid #4c4c4c; }
+#mainContents_sharedfiles div.sharedfiles_filterselect div.sharedfiles_filterselect_activeoption { background: url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/comm2014/img/images/sharedfiles/workshop_dateselect_arrow.png) no-repeat top right; padding-right: 17px; color: #ebebeb; }
+#mainContents_sharedfiles div.sharedfiles_filterselect_options { background-color: #7095ca; border: 1px solid #79a1db; color: #fff; font-size: 12px; }
+#mainContents_sharedfiles div.sharedfiles_filterselect_options div.option:hover { background-color: #333; }
+#mainContents_sharedfiles .pagingPageLinks, #mainContents_sharedfiles .pagingPageLinks a { color: #959595; font-size: 12px; }
+#mainContents_sharedfiles .pagingPageLinks a:hover { color: #fff; }
+#mainContents_sharedfiles .image_grid_title { color: #939393; font-size: 14px; }
+#mainContents_sharedfiles .image_grid_rule { border-bottom: 1px solid #4d4d4d; }
+#mainContents_sharedfiles .imgWallItem { border: 1px solid #000; background-color: #000; }
+#mainContents_sharedfiles .imgWallItem:hover, #mainContents_sharedfiles .imgWallItemChecked { border: 1px solid #97c0e3; }
+#mainContents_sharedfiles .imgWallHoverBottom { opacity: .75; }
+#mainContents_sharedfiles .imgWallHoverDescription { background-color: #000; color: #7cc5fb; font-style: italic; font-size: 13px; }
+#mainContents_sharedfiles #NoItemsContainer { background: none; }
+#mainContents_sharedfiles #tabs_basebg_workshop { width: 958px; min-height: 441px; margin: 0 auto; background: #262627 url(https://millennium.host/v1/themes/Classic-Steam-Library/2010steam/comm2014/img/images/skin_1/profile_shared_workshop_background.jpg) no-repeat -28px 0; }
+#mainContents_sharedfiles #BackToTop { left: 50%; margin-left: -479px; width: 958px; }
+#mainContents_sharedfiles #BackToTop .imgWall_BackToTopButton.middle { width: 952px; }
+/* the popup viewer on these pages is as wide as on the hub pages (Valve's script sizes it from the page's aspect ratio, which gives a thin column) */
+body:has(#mainContents_sharedfiles) #modalContent.modal_frame { width: min(1000px, 95vw) !important; min-width: 480px; }
+body:has(#mainContents_sharedfiles) #modalContent.modal_frame { border: 2px solid #4b4b4b; border-radius: 2px; background-color: #000; box-shadow: none; }
+body:has(#mainContents_sharedfiles) #modalContentTitleBar { color: #fff; padding: 4px 2px; background: linear-gradient(to bottom, #585858 0%, #4c4c4c 100%); }
+
+/* a narrow picture in the popup viewer sat in the left corner of the empty page: centre it */
+html.in_modal .actualmediactn { text-align: center; }

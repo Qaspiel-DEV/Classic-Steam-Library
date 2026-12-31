@@ -288,3 +288,32 @@ function S11block(ids) {
     }, true);
   } catch (e) { }
 })();
+
+/* Community popup viewer (screenshots, artwork, guides): Valve marks its frame scrolling="no", so the page inside could never scroll and its comments stayed out of reach. Let it scroll. Valve keeps one frame per item you have opened, so every one of them needs it. */
+(function () {
+  if (window.__stModalScroll) return; window.__stModalScroll = 1;
+  if (!/(^|\.)steamcommunity\.com$/.test(location.hostname) || window.top !== window) return;
+  function fix() {
+    [].forEach.call(document.querySelectorAll('iframe.modalContent_iFrame'), function (f) { if (f.getAttribute('scrolling') !== 'auto') f.setAttribute('scrolling', 'auto'); });
+  }
+  new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['scrolling'] });
+  fix();
+})();
+
+/* Profile media pages: artwork that Valve has no picture size for (data-desired-aspect="1000", a 320x2 thumbnail) became a clickable line under 1px high. Give those tiles the size of a normal 4:3 tile and a real thumbnail. */
+(function () {
+  if (window.__stThumbFix) return; window.__stThumbFix = 1;
+  if (!/(^|\.)steamcommunity\.com$/.test(location.hostname) || window.top !== window) return;
+  if (!/^\/(id|profiles)\/[^\/]+\/(screenshots|images|videos|myworkshopfiles)\/?$/.test(location.pathname)) return;
+  function fix() {
+    [].forEach.call(document.querySelectorAll('a.profile_media_item[data-desired-aspect]'), function (a) {
+      var asp = parseFloat(a.getAttribute('data-desired-aspect')); if (!(asp >= 20)) return;
+      a.setAttribute('data-desired-aspect', '1.3465');
+      var w = a.offsetWidth || 191.6; a.style.height = (w / 1.3465) + 'px';
+      var t = a.querySelector('.imgWallItem'); if (!t) return;
+      var bg = t.style.backgroundImage; if (/imh=\d+/.test(bg)) t.style.backgroundImage = bg.replace(/imh=\d+/, 'imh=238');
+    });
+  }
+  new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+  fix();
+})();

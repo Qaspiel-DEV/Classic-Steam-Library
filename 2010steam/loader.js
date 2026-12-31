@@ -9,7 +9,7 @@ const BASE = new URL('.', import.meta.url).href;
 const RULES = [
 	['.*', 'vars-abs.css', ['storesearch2010.js', 'storehdr2011.js', 'storehome2011.js', 'storeagecheck2010.js', 'storewish2014.js', 'storerec2014.js', 'storedlc2010.js', 'storeowned2010.js', 'storepromo2010.js', 'communityprof2014.js', 'comm2014lib.js', 'communitygames2014.js', 'steamoldplayer.js']],
 	['Supernav$', 'supernav2014.css', 'supernav_items.js'],
-	['.*', 'overlaywin2010.css', null],
+	['.*', 'overlaywin2010.css', 'overlaywin2010.js'],
 	['^SP Overlay', 'overlay2010.css', 'overlay2010.js'],
 	['^Friends List$', 'friends.custom.css', null],
 	// the windows Millennium's default patches give libraryroot.custom.* (this skin has its own versions of those files)
